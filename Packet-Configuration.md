@@ -19,7 +19,9 @@ required.
 - `threads` — optional worker count. Defaults to `1`; accepted range is
   `1..32`.
 
-Only one `<transmit>` element is supported.
+The `<transmit>` element must be the only root element in the document. Extra
+top-level elements and malformed XML are rejected: any XML or field-value parse
+error is reported and the application exits with a non-zero status.
 
 ## Field element
 
@@ -63,12 +65,15 @@ If these fields are present with no `value`, the builder computes them:
   taken from `ipv4.ihl`, so options are supported.
 - `udp.length` — bytes from the start of the UDP header to the end of the
   packet.
+- `udp.checksum` — checksum over the IPv4 pseudo-header plus the UDP datagram.
+  A supplied value is used as-is; a computed checksum of zero is written as
+  `0xFFFF`. IPv6 is not supported.
 
 The IPv4 header start is recorded from the `ipv4.version` field, and the UDP
 header start from `udp.src-port`. Keep those field names if you rely on the
 automatic fields.
 
-The builder does not automatically compute ICMP or UDP checksums.
+The builder does not automatically compute ICMP checksums.
 
 ## Limits and alignment
 
@@ -108,7 +113,7 @@ The builder does not automatically compute ICMP or UDP checksums.
     <field name="udp.src-port" type="unsigned" lengthBytes="2" value="1234"/>
     <field name="udp.dst-port" type="unsigned" lengthBytes="2" value="1234"/>
     <field name="udp.length" type="unsigned" lengthBytes="2"/>
-    <field name="udp.checksum" type="unsigned" lengthBytes="2" value="0x0000"/>
+    <field name="udp.checksum" type="unsigned" lengthBytes="2"/>
     <field name="udp.payload" type="bytearray" format="hex">
         00 01 02 03 04 05 06 07
     </field>

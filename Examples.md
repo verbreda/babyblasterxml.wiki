@@ -5,7 +5,7 @@ Example configurations are in `examples/` in the source tree and install to
 
 | File | Frame | Packet length | Notes |
 | --- | --- | --- | --- |
-| `tx_udp.xml` | VLAN-tagged IPv4/UDP | 78 bytes | VLAN tag, automatic IPv4 total length/checksum and UDP length, 32-byte payload |
+| `tx_udp.xml` | VLAN-tagged IPv4/UDP | 78 bytes | VLAN tag, automatic IPv4 total length/checksum, UDP length, and UDP checksum, 32-byte payload |
 | `tx_arp_req.xml` | ARP request | 60 bytes | Broadcast request for `192.168.1.1`, 18 bytes of zero padding |
 | `tx_arp_grat.xml` | Gratuitous ARP | 60 bytes | Request opcode, sender and target IP both `192.168.1.10`, zero target MAC |
 | `tx_icmp_echo_req.xml` | IPv4 ICMP echo request | 74 bytes | Type 8/code 0, identifier `0x1234`, sequence 1, 32-byte payload |

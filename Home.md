@@ -31,7 +31,8 @@ man babyblasterxml
 
 - XML packet definitions with bit-level field placement.
 - Signed/unsigned integer, MAC, IPv4, IPv6, and hex byte-array field types.
-- Automatic IPv4 total length, IPv4 header checksum, and UDP length fields.
+- Automatic IPv4 total length, IPv4 header checksum, UDP length, and IPv4 UDP
+  checksum fields.
 - Strict validation of field widths, addresses, packet alignment, and packet
   size.
 - A 2000-byte packet-buffer limit; oversized or malformed configurations are

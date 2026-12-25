@@ -56,8 +56,10 @@ getcap /usr/sbin/babyblasterxml
 Common causes:
 
 - Missing `<transmit>` or `name` attribute.
-- More than one `<transmit>` element.
+- More than one `<transmit>` element, an extra top-level element, or otherwise
+  malformed XML. The `<transmit>` element must be the document's only root.
 - Unknown field `type` or `format`.
+- A field with no `value` that is not one of the automatic fields.
 - Zero-length field.
 - Integer wider than 32 bits.
 - MAC, IPv4, or IPv6 field with the wrong width.
